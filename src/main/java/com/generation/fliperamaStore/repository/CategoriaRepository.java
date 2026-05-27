@@ -8,5 +8,6 @@ import com.generation.fliperamaStore.model.Categoria;
 
 public interface CategoriaRepository extends JpaRepository<Categoria, Long>{
 	
-	public List<Categoria> FindAllByNomeCategoriaContainingIgnoreCase (String nomeCategoria);
+	public List<Categoria> findByNomeCategoriaContainingIgnoreCase (String nomeCategoria);
+	
 }
