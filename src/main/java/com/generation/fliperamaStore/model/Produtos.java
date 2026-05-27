@@ -1,11 +1,14 @@
 package com.generation.fliperamaStore.model;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -26,11 +29,11 @@ public class Produtos {
 	@Size(max = 50, message = "O atributo console deve ter no máximo 50 caracteres!")
 	private String console;
 	
-	@NotBlank
+	@NotNull
 	private int quantidade;
 	
-	@NotBlank
-	private double preco;
+	@NotNull
+	private BigDecimal preco;
 
 	public Long getId() {
 		return id;
@@ -72,11 +75,12 @@ public class Produtos {
 		this.quantidade = quantidade;
 	}
 
-	public double getPreco() {
+	public BigDecimal getPreco() {
 		return preco;
 	}
 
-	public void setPreco(double preco) {
+	public void setPreco(BigDecimal preco) {
 		this.preco = preco;
 	}
+
 }
