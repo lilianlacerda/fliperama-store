@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.generation.fliperamaStore.model.Produtos;
+import com.generation.fliperamaStore.repository.CategoriaRepository;
 import com.generation.fliperamaStore.repository.ProdutosRepository;
 
 import jakarta.validation.Valid;
@@ -30,6 +31,9 @@ public class ProdutosController {
 	
 	@Autowired
 	private ProdutosRepository produtosRepository;
+	
+	@Autowired
+	private CategoriaRepository categoriaRepository;
 	
 	@GetMapping
 	public ResponseEntity<List<Produtos>> listarTodos(){
@@ -52,18 +56,28 @@ public class ProdutosController {
 	@PostMapping
 	public ResponseEntity<Produtos> cadastrarJogo (@Valid @RequestBody Produtos produtos){
 		
-		produtos.setId(null);
+		if(categoriaRepository.existsById(produtos.getCategoria().getId())) {
+			
+			produtos.setId(null);
+			
+			return ResponseEntity.status(HttpStatus.CREATED)
+					.body(produtosRepository.save(produtos));
+		}
 		
-		return ResponseEntity.status(HttpStatus.CREATED)
-				.body(produtosRepository.save(produtos));
+		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Categoria não existe!", null); 
 	}
 	
 	@PutMapping
 	public ResponseEntity<Produtos> editarJogo (@Valid @RequestBody Produtos produtos){
 		
 		if(produtosRepository.existsById(produtos.getId())) {
-			return ResponseEntity.status(HttpStatus.OK)
-					.body(produtosRepository.save(produtos));
+			
+			if(categoriaRepository.existsById(produtos.getCategoria().getId())) {
+				return ResponseEntity.status(HttpStatus.OK)
+						.body(produtosRepository.save(produtos));
+			}
+			
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Categoria não existe!", null);
 		}
 		
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
