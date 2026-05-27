@@ -39,7 +39,7 @@ public class Produtos {
 	private BigDecimal preco;
 	
 	@ManyToOne
-	@JsonIgnoreProperties("categoria")
+	@JsonIgnoreProperties("produtos")
 	private Categoria categoria;
 
 	public Long getId() {
